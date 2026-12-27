@@ -13,7 +13,7 @@ A **monorepo** keeps related apps and services in one repository so they share d
 | `apps/web`            | Frontend web app (React + TypeScript + Vite + Tailwind) | Scaffold pending                         |
 | `services/api`        | Backend REST API (Node.js + Express + TypeScript + Zod) | Step 2 complete (health + Zod env config) |
 | `services/ai-service` | Separate Python/FastAPI service for AI assistance       | Not built yet                            |
-| `database`            | PostgreSQL + PostGIS SQL migrations and schema          | Scaffold pending                         |
+| `database`            | PostgreSQL + PostGIS SQL migrations and schema          | Migration 001 (`animal_reports`) added   |
 | `docs`                | Architecture docs and decision log                      | Active                                   |
 | `infrastructure`      | Docker Compose for local PostGIS and supporting infra   | Scaffold pending                         |
 
