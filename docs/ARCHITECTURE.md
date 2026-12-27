@@ -11,7 +11,7 @@ A **monorepo** keeps related apps and services in one repository so they share d
 | Directory             | Purpose                                                 | Status                                   |
 | :-------------------- | :------------------------------------------------------ | :--------------------------------------- |
 | `apps/web`            | Frontend web app (React + TypeScript + Vite + Tailwind) | Scaffold pending                         |
-| `services/api`        | Backend REST API (Node.js + Express + TypeScript + Zod) | Step 1 scaffolded (`GET /api/v1/health`) |
+| `services/api`        | Backend REST API (Node.js + Express + TypeScript + Zod) | Step 2 complete (health + Zod env config) |
 | `services/ai-service` | Separate Python/FastAPI service for AI assistance       | Not built yet                            |
 | `database`            | PostgreSQL + PostGIS SQL migrations and schema          | Scaffold pending                         |
 | `docs`                | Architecture docs and decision log                      | Active                                   |

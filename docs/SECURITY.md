@@ -27,4 +27,5 @@ This document defines the mandatory security controls for Ekwalife.
 ## 5. Secrets & Privacy
 
 - Store local secrets in `.env` (gitignored) and document required keys in `.env.example` with safe placeholders.
+- Validate all required environment variables at startup with Zod (`services/api/src/config.ts`) and fail fast without printing secret values.
 - Responders will only see data needed for their assigned case (least privilege).
