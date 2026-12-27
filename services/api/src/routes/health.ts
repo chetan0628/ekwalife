@@ -1,15 +1,32 @@
 import { Router, Request, Response } from 'express';
 
-export const healthRouter = Router();
+export type DbHealthChecker = () => Promise<boolean>;
 
 /**
  * GET /api/v1/health
- * Lightweight liveness check used by local developers, tests, and load balancers.
+ * Reports API liveness and database connectivity without exposing internal error details.
  */
-healthRouter.get('/health', (_req: Request, res: Response) => {
-  res.status(200).json({
-    status: 'ok',
-    service: 'ekwalife-api',
-    timestamp: new Date().toISOString(),
+export function createHealthRouter(checkDb: DbHealthChecker): Router {
+  const router = Router();
+
+  router.get('/health', async (_req: Request, res: Response) => {
+    let isDbUp = false;
+
+    try {
+      isDbUp = await checkDb();
+    } catch {
+      isDbUp = false;
+    }
+
+    const statusCode = isDbUp ? 200 : 503;
+
+    res.status(statusCode).json({
+      status: isDbUp ? 'ok' : 'degraded',
+      database: isDbUp ? 'up' : 'down',
+      service: 'ekwalife-api',
+      timestamp: new Date().toISOString(),
+    });
   });
-});
+
+  return router;
+}

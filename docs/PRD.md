@@ -6,8 +6,10 @@ Ekwalife is an AI-assisted animal rescue coordination platform for India. Citize
 
 ## 2. Core User Flow (Phase 1 / Module 1 Scope)
 
-1. **Submit Emergency Report:** A citizen submits an animal category, description, location (coordinates + optional text), and optional contact phone.
-2. **Honest Confirmation:** The system records the report with status `submitted` and informs the user: _"Report received. No responder has been assigned yet."_
+1. **Submit Emergency Report & Optional Photos:** A citizen submits an animal category, description, location (GPS, map pin, or manual coordinates + optional landmark), optional contact phone, and up to 3 optional photos via `apps/web` (`/report`).
+2. **Honest Confirmation & Tracking Code:** The system records the report with status `submitted`, returns a one-time `tracking_code` and honest message (_"Report received. No responder has been assigned yet."_).
+3. **Verified Directory & Safety Guidance:** `apps/web` (`/find-help`) searches only **verified** nearby responders (`GET /api/v1/directory/nearby`) and displays static first-aid safety rules.
+4. **Honest Public Tracking:** `apps/web` (`/track`) checks `POST /api/v1/track` and only reports responder acceptance once a verified organization explicitly accepts.
 
 ## 3. Non-Negotiable Product Rules
 

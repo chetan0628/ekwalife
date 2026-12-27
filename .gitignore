@@ -24,5 +24,6 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Docker local volumes
+# Docker local volumes & private uploads
 pgdata/
+private_uploads/

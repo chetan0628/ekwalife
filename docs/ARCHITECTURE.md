@@ -10,10 +10,10 @@ A **monorepo** keeps related apps and services in one repository so they share d
 
 | Directory             | Purpose                                                 | Status                                   |
 | :-------------------- | :------------------------------------------------------ | :--------------------------------------- |
-| `apps/web`            | Frontend web app (React + TypeScript + Vite + Tailwind) | Scaffold pending                         |
-| `services/api`        | Backend REST API (Node.js + Express + TypeScript + Zod) | Step 2 complete (health + Zod env config) |
-| `services/ai-service` | Separate Python/FastAPI service for AI assistance       | Not built yet                            |
-| `database`            | PostgreSQL + PostGIS SQL migrations and schema          | Migration 001 (`animal_reports`) added   |
+| `apps/web`            | Frontend web app (React + TypeScript + Vite + Tailwind) | Public pages + `/responder` + `/admin` (dev-stub gated) |
+| `services/api`        | Backend REST API (Node.js + Express + TypeScript + Zod) | Reports, Images, Directory, Dispatch, Tracking, Responder, Admin |
+| `services/ai-service` | Separate Python/FastAPI service for AI assistance       | Advisory skeleton built (`GET /health`, `POST /v1/analyze`) |
+| `database`            | PostgreSQL + PostGIS SQL migrations and schema          | Migrations `001`–`008` + demo seed `001` |
 | `docs`                | Architecture docs and decision log                      | Active                                   |
 | `infrastructure`      | Docker Compose for local PostGIS and supporting infra   | Scaffold pending                         |
 
